@@ -1,0 +1,5 @@
+# The repo holds only the final submission: the 4 deliverables in submission/
+# (built by plan_folder/make_submission.py). Everything else stays local.
+/*
+!/.gitignore
+!/submission/
