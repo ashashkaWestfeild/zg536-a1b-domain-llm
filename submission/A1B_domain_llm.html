@@ -8360,16 +8360,7 @@ Biggest reduction: 2. Deduplicated (3,712 words, 2 pages)
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Thresholds.</strong> 30%: running headers and footers repeat on almost every page, while genuine legal phrases
-repeat far less, so 30% removes the first and keeps the second. 20 words: removed 6 pages, 5 near-empty (the FATF
-cover, a URL-only page, an RBI signature block, two "[Deleted]" annexes) plus one real loss, FATF p108,
-a 15-word sentence ending; a 50-word limit cut real short pages. 0.80 Jaccard: catches reprinted pages
-(KYC p103 repeated p90) but not sections that merely share wording.</li>
-<li><strong>Biggest cut:</strong> deduplication, 3,712 words, mostly the FATF header and copyright line printed on every page.</li>
-<li><strong>Language filter (langdetect):</strong> removed 8 Hindi heading lines (23 words) that would add tokens our English Q&amp;A never uses.</li>
-<li><strong>Enough for B1?</strong> Yes: 168,544 words on 504 pages, and our 340 pairs cite only 174 of them.</li>
-</ul>
+<p>We saw deduplication cut the most: 3,712 words, mostly the FATF header and copyright line that print on every page. That fits the 30% threshold: running headers repeat on nearly every page, real legal phrases don't. The 20-word filter took out 6 pages: 5 near-empty ones (the FATF cover, a URL-only page, an RBI signature block, two "[Deleted]" annexes) and one real loss, FATF p108, a 15-word fragment. A 50-word limit would have cut real short pages. The 0.80 Jaccard cutoff caught a reprinted page (KYC p103 repeats p90) without dropping pages that only share some wording. langdetect removed 8 Hindi heading lines (23 words), which our English-only Q&amp;A would never use. We have enough for B1: 168,544 words on 504 pages, and the 340 pairs cite 174 of them.</p>
 </div>
 </div>
 </div>
@@ -8825,15 +8816,7 @@ Saved processed_data/partA_baseline_outputs.csv (reused in Part B3)
 <li>Which prompt type (factual, procedural, comparative) did the base model handle worst, and why?</li>
 </ul>
 <p><strong>Our answer:</strong></p>
-<ul>
-<li><strong>Model:</strong> Qwen2.5-3B-Instruct: 3,085,938,688 parameters, 36 layers, hidden size 2048, vocabulary
-151,936; 6.17 GB in bf16, so it fits our 8 GB GPU although the brief's table lists 3B for 24 GB. The 3 outputs
-are saved in <code>processed_data/partA_baseline_outputs.csv</code>.</li>
-<li><strong>Right vs wrong:</strong> only the PMLA's five-year retention was right; KYC updation came out as 6 months / 1 year
-(corpus: 2 / 8 / 10 years) and the Small Account limits were invented.</li>
-<li><strong>Terms:</strong> no OVD, CDD, "reporting entity" or ₹ limits, and the PMLA was misnamed.</li>
-<li><strong>Worst:</strong> procedural, which needs several exact figures from one paragraph.</li>
-</ul>
+<p>Qwen2.5-3B-Instruct has 3,085,938,688 parameters, 36 decoder layers, hidden size 2048 and a 151,936-token vocabulary. It loads at 6.17 GB in bf16, which fits our 8 GB GPU even though the brief lists 3B for 24 GB. The three baseline outputs are in processed_data/partA_baseline_outputs.csv. Only one answer was right: PMLA's five-year retention. KYC updation came out as 6 months / 1 year against the corpus's 2 / 8 / 10 years, and the Small Account limits were invented. It never used OVD, CDD or "reporting entity", gave no ₹ limits and misnamed the PMLA. Procedural was the worst prompt; it needs several exact figures from one paragraph.</p>
 </div>
 </div>
 </div>
@@ -9660,16 +9643,7 @@ notes say "FIXED in v2".</p>
 <li>Is the mix of factual, procedural and comparative questions balanced across the documents?</li>
 </ul>
 <p><strong>Our answer:</strong></p>
-<ul>
-<li><strong>How made:</strong> Claude read 103 evenly spaced pages, each with the following page, using the template above
-(it includes the required 1–3 sentence, no-verbatim instruction); the 340 pairs cite 174 distinct pages.</li>
-<li><strong>Checks:</strong> all pass: 30–64-word answers, at most 3 sentences, no 12-word copies, no duplicates, top question
-opening 4.4% (limit 20%). Spot-check of 15: 12 correct, 3 reworded, 0 wrong.</li>
-<li><strong>Size:</strong> 74 tokens per pair (25,021 per epoch), so it trains in 3 minutes on 8 GB.</li>
-<li><strong>Mix:</strong> factual 206, procedural 89, comparative 45; every document has all three types.</li>
-<li><strong>Files:</strong> <code>instruction_dataset.jsonl</code> (340 pairs), split by seed 42 into <code>train.jsonl</code> (272) and <code>eval.jsonl</code> (68);
-5 sample pairs are shown above.</li>
-</ul>
+<p>Claude generated 340 pairs from 103 evenly spaced pages, each read with the page after it (up to 206 pages in view) so rules that split across a break stay whole. The template includes the 1–3 sentence, no-verbatim instruction. The pairs cite 174 distinct pages. All checks passed: 30–64-word answers, at most 3 sentences, no 12-word copies, no duplicates, top question opening at 4.4% against a 20% limit. Spot-checking 15 gave 12 correct, 3 reworded, none wrong. At 74 tokens per pair that's 25,021 tokens per epoch, about 3 minutes on 8 GB. Mix: 206 factual, 89 procedural, 45 comparative; every document has all three. instruction_dataset.jsonl holds all 340; seed 42 splits them into train.jsonl (272) and eval.jsonl (68). Five sample pairs are shown above.</p>
 </div>
 </div>
 </div>
@@ -10454,15 +10428,7 @@ Best checkpoint: C:\dev\zg536-a1b-domain-llm\outputs\adapter_B_checkpoints\check
 <li>What does the loss curve show: does eval loss keep falling, level off, or rise (overfitting)?</li>
 </ul>
 <p><strong>Our answer:</strong></p>
-<ul>
-<li><strong>Adapter B</strong> (r 16, alpha 32, <code>q_proj</code> + <code>v_proj</code>, dropout 0.05): 3.69M trainable parameters (0.12%),
-enough for 272 short pairs without memorising them, and it fits 8 GB (5.49 GB peak).</li>
-<li><strong>Hyperparameters:</strong> batch 8, the largest that fits; learning rate 2e-4 with cosine decay, the usual QLoRA
-rate; 5 epochs with best-checkpoint
-selection, since small data needs several passes; max length 256, as the longest pair is 118 tokens; seed 42.</li>
-<li><strong>Curve:</strong> eval loss after epoch 1 was 2.61 (the untrained base scores 4.07 on the same pairs, see B3), fell to 2.44 by epoch 3, then levelled off while train loss kept falling (2.13):
-early overfitting, so epoch 3 was kept.</li>
-</ul>
+<p>Adapter B uses r 16, alpha 32, q_proj and v_proj, dropout 0.05. That gives 3.69M trainable parameters, 0.12% of the model, enough for 272 short pairs without memorising them, and it peaks at 5.49 GB so it fits 8 GB. Batch 8 is the largest that fits. Learning rate is 2e-4 with cosine decay, the usual QLoRA rate. We ran 5 epochs with best-checkpoint selection because small data needs several passes, and set max length to 256 since the longest pair is 118 tokens. Seed 42 throughout. Eval loss was 2.61 after epoch 1, down to 2.44 by epoch 3, then flat while train loss kept dropping to 2.13. That's early overfitting, so epoch 3 was kept.</p>
 </div>
 </div>
 </div>
@@ -10756,13 +10722,9 @@ completeness, hallucinations. What improved, and what got worse?</li>
 </tr>
 </tbody>
 </table>
-<p><strong>Measured.</strong> On the 68 held-out pairs, the same 4-bit model with the adapter switched off and on (same dtype,
-tokenizer and max length) scored 4.068 vs 2.438, perplexity 58.4 → 11.5. These pairs also chose the checkpoint, so the figure is slightly optimistic.</p>
-<p><strong>Qualitative.</strong> The adapter answers in one to three sentences of regulatory language instead of 150-token
-essays, but the figures are still wrong and the procedural answer drifted off topic. Its source pages were in
-training, so it learned style faster than facts; retrieval (RAG) is the better route to exact figures.</p>
-<p><strong>Limitation.</strong> Only 3 prompts with greedy decoding, and the side-by-side baseline ran in bf16 while the adapter
-ran on 4-bit; the held-out loss (both 4-bit) is the like-for-like comparison.</p>
+<p>Measured. On the 68 held-out pairs, the same 4-bit model with the adapter off and on scored 4.068 vs 2.438 (perplexity 58.4 → 11.5). Those pairs also picked the checkpoint, so that number is a little optimistic.</p>
+<p>Qualitative. The adapter writes one to three sentences of regulatory language instead of 150-token essays, but the figures are still wrong and the procedural answer drifted off topic. Its source pages were in training, so it learned style faster than facts. Retrieval (RAG) is the better route to exact figures.</p>
+<p>Limitation. Three prompts, greedy only, and the side-by-side baseline ran in bf16 while the adapter ran on 4-bit. The held-out loss is the like-for-like comparison since both sides are 4-bit.</p>
 </div>
 </div>
 </div>
@@ -11650,13 +11612,7 @@ and how beam search changed length and speed).</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Analysis:</strong></p>
-<p>For a compliance assistant we would deploy greedy decoding. It is repeatable and kept the PMLA's five-year
-retention right, while sampling added new errors: Top-K, Top-P and temperature 0.7 claimed the RBI sets no
-fixed KYC periods. Re-running the five sampling settings with seeds 43 and 44 confirmed this: no seed found
-the corpus figures, and even temperature 0.3 invented different periods and limits on each seed. Seed 42
-reproduced Step 1 exactly. On the seed-42 row beam search was slowest (22 tok/s); the supplement ran in a
-slower session (19–25 tok/s), so we compare speeds only within a run. Reliability decides.</p>
+<p>For a compliance assistant we'd deploy greedy decoding. It repeats exactly and kept the PMLA's five-year retention right, while sampling introduced new errors: Top-K, Top-P and temperature 0.7 all claimed the RBI sets no fixed KYC periods. Seeds 43 and 44 confirmed it: no seed found the corpus figures, and temperature 0.3 invented different periods and limits each time. Seed 42 reproduced Step 1 exactly. On the seed-42 row beam search was the slowest at 22 tok/s; the supplement ran in a slower session (19–25 tok/s), so we compare speeds only within a run. Reliability decides.</p>
 </div>
 </div>
 </div>
@@ -11892,11 +11848,7 @@ and why our outputs still differed on some prompts.</li>
 </tr>
 </tbody>
 </table>
-<p>The 0.5B draft shares the 3B target's tokenizer; both ran in bf16 and fit on the GPU together (7.18 GB). Speculative
-decoding was slower on all three locked prompts: at batch size 1 on a laptop GPU each step is mostly fixed
-overhead, so the draft is not much cheaper per token, and every rejected draft token is wasted work. The
-output matched plain greedy on 1 of 3 prompts; in theory it should always match, but bf16 rounding in the
-batched verification can flip near-tied tokens. A larger target or a server GPU would benefit.</p>
+<p>The draft is the 0.5B model from the same family, so it shares the 3B target's tokenizer. Both ran in bf16 and sat on the GPU together at 7.18 GB. Speculative decoding lost on all three locked prompts. The reason looks like batch size 1: on a laptop GPU each step carries mostly fixed overhead, so a draft token isn't much cheaper than a target token, and rejected drafts are pure waste. Output matched plain greedy on 1 of 3 prompts. It should match every time in theory, but bf16 rounding during batched verification can flip near-tied tokens. Bigger target or a server GPU would change the picture.</p>
 </div>
 </div>
 </div>
@@ -12727,17 +12679,10 @@ throughput and cost per 1M tokens, and any quality difference you saw between bf
 </tr>
 </tbody>
 </table>
-<p><strong>Measured vs derived.</strong> VRAM and throughput were measured on the RTX 4060; the T4 and A100 columns only apply
-those hourly rates to the same throughput. The 10 prompts are listed in the notebook before any run.</p>
-<p><strong>Rate.</strong> We ran on an RTX 4060 Laptop GPU, priced at its cheapest on-demand rental, $0.08/hr
-(getdeploying.com, 14 Dec 2026) × ₹92.16/$ (x-rates.com) = ₹7.37/hr. <strong>Worked example (bf16):</strong>
-1,000,000 ÷ 27.5 = 36,364 s = 10.10 h × ₹7.37 = ₹74.44 per million tokens.</p>
-<p><strong>Recommendation.</strong> We would deploy the bfloat16 model on this GPU: it is the fastest and cheapest at every
-rate, and its 6.20 GB fits in 8 GB.</p>
-<p>4-bit NF4 cut peak memory by 64% but was 24% slower, because weights are dequantised at every step; its
-answers changed but were not worse (it gave five years for both PMLA and FATF), so we would choose it only
-when memory is the limit, for a larger model or more users. Speculative decoding added 1.05 GB and cost
-without any speed gain at batch size 1. The ranking is the same at all three rates.</p>
+<p>Measured vs derived. VRAM and throughput were measured on the RTX 4060. The T4 and A100 columns just apply those rates to the same throughput. The 10 prompts are listed in the notebook before any run.</p>
+<p>Rate. We ran on an RTX 4060 Laptop GPU at USD 0.08/hr (getdeploying.com, 14 Dec 2026) × ₹92.16 per USD (x-rates.com) = ₹7.37/hr. Worked example for bf16: 1,000,000 ÷ 27.5 = 36,364 s = 10.10 h × ₹7.37 = ₹74.44 per million tokens.</p>
+<p>Recommendation. We'd deploy the bfloat16 model on this GPU. It's the fastest and cheapest at every rate, and 6.20 GB fits in 8 GB.</p>
+<p>4-bit NF4 cut peak memory by 64% but ran 24% slower, since weights are dequantised on every step. Its answers changed but weren't worse (it gave five years for both PMLA and FATF), so we'd pick it only when memory is the limit. Speculative decoding added 1.05 GB and gave no speed gain at batch size 1. The ranking holds at all three rates.</p>
 </div>
 </div>
 </div>
